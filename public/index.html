@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SnapSpeak AI — Scan, Translate &amp; Speak Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+          </svg>
+        </div>
+        <div>
+          <h1>SnapSpeak AI</h1>
+          <p class="subtitle">Picture-to-Text &bull; Voice-to-Text &bull; Translate &bull; Neural Speech (MP3 &amp; WAV)</p>
+        </div>
+      </div>
+      <div class="status-pill" id="engineStatus">
+        <span class="dot"></span>
+        <span id="engineStatusText">Connecting...</span>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <section class="panel editor-panel">
+        <div class="panel-header">
+          <h2>Main Script</h2>
+          <div class="preset-pills" aria-label="Sample prompts">
+            <button type="button" class="pill-btn" data-preset="telugu">Telugu Story</button>
+            <button type="button" class="pill-btn" data-preset="podcast">Podcast Intro</button>
+            <button type="button" class="pill-btn" data-preset="product">Product Demo</button>
+            <button type="button" class="pill-btn" data-preset="story">Storytelling</button>
+            <button type="button" class="pill-btn" data-preset="clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="dictate-bar">
+          <div class="dictate-controls">
+            <button type="button" id="dictateBtn" class="dictate-btn" title="Dictate script using your microphone">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="22"/>
+              </svg>
+              <span id="dictateBtnLabel">Voice to Text</span>
+            </button>
+            <select id="dictateLangSelect" class="dictate-lang-select" aria-label="Speech recognition language">
+              <option value="en-US">English (US)</option>
+              <option value="en-IN">English (India)</option>
+              <option value="te-IN">Telugu (తెలుగు)</option>
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+              <option value="ta-IN">Tamil (தமிழ்)</option>
+              <option value="kn-IN">Kannada (ಕನ್ನಡ)</option>
+              <option value="ml-IN">Malayalam (മലയാളം)</option>
+              <option value="mr-IN">Marathi (मराठी)</option>
+              <option value="bn-IN">Bengali (বাংলা)</option>
+              <option value="gu-IN">Gujarati (ગુજરાતી)</option>
+              <option value="pa-IN">Punjabi (ਪੰਜਾਬੀ)</option>
+              <option value="ur-PK">Urdu (اردو)</option>
+              <option value="es-ES">Spanish (Español)</option>
+              <option value="fr-FR">French (Français)</option>
+              <option value="de-DE">German (Deutsch)</option>
+              <option value="it-IT">Italian (Italiano)</option>
+              <option value="pt-BR">Portuguese (Português)</option>
+              <option value="ja-JP">Japanese (日本語)</option>
+              <option value="ko-KR">Korean (한국어)</option>
+              <option value="zh-CN">Chinese (简体中文)</option>
+              <option value="ar-SA">Arabic (العربية)</option>
+              <option value="ru-RU">Russian (Русский)</option>
+            </select>
+            <span id="dictateStatus" class="dictate-status">Click Voice to Text to dictate into the script</span>
+          </div>
+          <div id="dictateInterim" class="dictate-interim" hidden></div>
+        </div>
+
+        <div class="ocr-bar">
+          <div class="dictate-controls">
+            <label class="dictate-btn ocr-upload-btn" title="Upload a picture to extract text">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                <circle cx="9" cy="9" r="2"/>
+                <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+              </svg>
+              <span id="ocrUploadLabel">Picture to Text</span>
+              <input type="file" id="ocrFileInput" accept="image/*" hidden />
+            </label>
+            <select id="ocrLangSelect" class="dictate-lang-select" aria-label="Picture OCR language">
+              <option value="auto" selected>Auto-detect Language</option>
+              <option value="eng">English</option>
+              <option value="tel+eng">Telugu + English</option>
+              <option value="tel">Telugu (తెలుగు)</option>
+              <option value="hin+eng">Hindi + English</option>
+              <option value="tam+eng">Tamil + English</option>
+              <option value="kan+eng">Kannada + English</option>
+              <option value="mal+eng">Malayalam + English</option>
+              <option value="mar+eng">Marathi + English</option>
+              <option value="ben">Bengali (বাংলা)</option>
+              <option value="guj">Gujarati (ગુજરાતી)</option>
+              <option value="pan">Punjabi (ਪੰਜਾਬੀ)</option>
+              <option value="urd">Urdu (اردو)</option>
+              <option value="spa">Spanish (Español)</option>
+              <option value="fra">French (Français)</option>
+              <option value="deu">German (Deutsch)</option>
+              <option value="ita">Italian (Italiano)</option>
+              <option value="por">Portuguese (Português)</option>
+              <option value="jpn">Japanese (日本語)</option>
+              <option value="kor">Korean (한국어)</option>
+              <option value="chi_sim">Chinese (简体中文)</option>
+              <option value="ara">Arabic (العربية)</option>
+              <option value="rus">Russian (Русский)</option>
+            </select>
+            <label class="checkbox-label">
+              <input type="checkbox" id="ocrAppendCheckbox" />
+              <span>Append</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="ocrAutoMatchCheckbox" checked />
+              <span>Match voice</span>
+            </label>
+            <span id="ocrStatus" class="dictate-status">Upload or paste (Ctrl+V) a picture to extract text</span>
+          </div>
+          <div id="ocrPreviewRow" class="ocr-preview-row" hidden>
+            <img id="ocrPreviewImg" class="ocr-thumb" alt="Uploaded picture preview" />
+            <div class="ocr-preview-meta">
+              <span id="ocrPreviewName" class="ocr-preview-name"></span>
+              <div class="preset-pills">
+                <button type="button" id="ocrReextractBtn" class="pill-btn accent-pill">Re-extract</button>
+                <button type="button" id="ocrClearBtn" class="pill-btn">Remove</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <textarea
+          id="textInput"
+          placeholder="Type or paste the text you want to turn into natural neural speech..."
+          maxlength="5000"
+          rows="9"
+        >Welcome to SnapSpeak AI! Upload or paste a picture, dictate with your mic, translate into another language, and generate studio-quality MP3 or WAV speech in seconds.</textarea>
+
+        <div class="editor-footer">
+          <span class="char-count"><span id="charCount">0</span> / 5,000 characters</span>
+          <div class="format-switch" role="group" aria-label="Output format">
+            <button type="button" class="fmt-btn active" data-format="mp3">MP3</button>
+            <button type="button" class="fmt-btn" data-format="wav">WAV</button>
+          </div>
+        </div>
+
+        <div class="action-row split-actions">
+          <button type="button" id="generateBtn" class="primary-btn">
+            <span class="btn-spinner" id="btnSpinner" hidden></span>
+            <span id="generateBtnLabel">Generate Main Voice</span>
+          </button>
+          <button
+            type="button"
+            id="toggleTranslateBtn"
+            class="secondary-btn translate-module-trigger"
+            aria-expanded="false"
+            aria-controls="translateModulePanel"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 8 6 6"/>
+              <path d="m4 14 6-6 2-3"/>
+              <path d="M2 5h12"/>
+              <path d="M7 2h1"/>
+              <path d="m22 22-5-10-5 10"/>
+              <path d="M14 18h6"/>
+            </svg>
+            <span>Translate</span>
+          </button>
+        </div>
+
+        <div id="translateModulePanel" class="translate-module" hidden>
+          <div class="translate-module-header">
+            <div class="translated-title-wrap">
+              <h3>Translate Script Module</h3>
+              <span id="translatedLangBadge" class="lang-badge" hidden></span>
+            </div>
+            <button type="button" id="closeTranslateModuleBtn" class="pill-btn">Close</button>
+          </div>
+
+          <div class="translate-bar">
+            <div class="translate-controls">
+              <label for="translateTargetSelect" class="translate-label">Target language</label>
+              <select id="translateTargetSelect" class="translate-select">
+                <option value="te">Telugu (తెలుగు)</option>
+                <option value="en">English</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+                <option value="ta">Tamil (தமிழ்)</option>
+                <option value="kn">Kannada (ಕನ್ನಡ)</option>
+                <option value="ml">Malayalam (മലയാളം)</option>
+                <option value="mr">Marathi (मराठी)</option>
+                <option value="bn">Bengali (বাংলা)</option>
+                <option value="gu">Gujarati (ગુજરાતી)</option>
+                <option value="pa">Punjabi (ਪੰਜਾਬੀ)</option>
+                <option value="ur">Urdu (اردو)</option>
+                <option value="es">Spanish (Español)</option>
+                <option value="fr">French (Français)</option>
+                <option value="de">German (Deutsch)</option>
+                <option value="it">Italian (Italiano)</option>
+                <option value="pt">Portuguese (Português)</option>
+                <option value="ja">Japanese (日本語)</option>
+                <option value="ko">Korean (한국어)</option>
+                <option value="zh-CN">Chinese (简体中文)</option>
+                <option value="ar">Arabic (العربية)</option>
+                <option value="ru">Russian (Русский)</option>
+              </select>
+              <button type="button" id="translateBtn" class="secondary-btn translate-btn">Translate Now</button>
+            </div>
+            <div class="translate-meta">
+              <label class="checkbox-label">
+                <input type="checkbox" id="autoMatchVoice" checked />
+                <span>Auto-match voice language</span>
+              </label>
+              <span id="translateStatus" class="translate-status"></span>
+            </div>
+          </div>
+
+          <div class="translated-section">
+            <div class="translated-header">
+              <div class="translated-title-wrap">
+                <h3>Translated Script</h3>
+              </div>
+              <div class="preset-pills">
+                <button type="button" id="copyTranslatedBtn" class="pill-btn">Copy</button>
+                <button type="button" id="clearTranslatedBtn" class="pill-btn">Clear</button>
+              </div>
+            </div>
+
+            <textarea
+              id="translatedInput"
+              class="translated-textarea"
+              placeholder="Click Translate Now to translate your Main Script here. Main Script stays unchanged."
+              maxlength="5000"
+              rows="6"
+            ></textarea>
+
+            <div class="editor-footer">
+              <span class="char-count"><span id="translatedCharCount">0</span> / 5,000 characters</span>
+              <button type="button" id="generateTranslatedBtn" class="secondary-btn translate-speak-btn">
+                <span class="btn-spinner" id="translatedSpinner" hidden></span>
+                <span id="generateTranslatedLabel">Generate Translated Voice</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="errorBanner" class="error-banner" hidden></div>
+
+        <div id="playerCard" class="player-card" hidden>
+          <div class="player-top">
+            <div>
+              <div class="player-title" id="playerTitle">Generated Audio</div>
+              <div class="player-meta" id="playerMeta">Ready to play</div>
+            </div>
+            <a id="downloadBtn" class="download-btn" download="voice.mp3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="downloadLabel">Download MP3</span>
+            </a>
+          </div>
+          <audio id="audioPlayer" controls class="audio-el"></audio>
+        </div>
+      </section>
+
+      <aside class="panel controls-panel">
+        <div class="panel-header">
+          <h2>Voice &amp; Controls</h2>
+        </div>
+
+        <div class="control-group">
+          <label for="voiceSearch">Search Voice or Language</label>
+          <input
+            type="search"
+            id="voiceSearch"
+            placeholder="e.g. Aria, Guy, Mohan, en-US, te-IN..."
+          />
+        </div>
+
+        <div class="filters-row">
+          <div class="control-group">
+            <label for="localeFilter">Language</label>
+            <select id="localeFilter">
+              <option value="all">All Languages</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="genderFilter">Gender</label>
+            <select id="genderFilter">
+              <option value="all">All</option>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="voiceSelect">Neural Voice (<span id="voiceCount">0</span>)</label>
+          <select id="voiceSelect" size="6" class="voice-listbox"></select>
+        </div>
+
+        <div class="sliders">
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="rateRange">Speaking Speed</label>
+              <span id="rateValue">1.00x</span>
+            </div>
+            <input type="range" id="rateRange" min="0.5" max="2.0" step="0.05" value="1.0" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="pitchRange">Pitch</label>
+              <span id="pitchValue">0 Hz</span>
+            </div>
+            <input type="range" id="pitchRange" min="-50" max="50" step="2" value="0" />
+          </div>
+
+          <div class="slider-item">
+            <div class="slider-head">
+              <label for="volumeRange">Volume</label>
+              <span id="volumeValue">100%</span>
+            </div>
+            <input type="range" id="volumeRange" min="20" max="100" step="5" value="100" />
+          </div>
+        </div>
+
+        <button type="button" id="resetControlsBtn" class="secondary-btn">Reset Tuning</button>
+      </aside>
+    </main>
+
+    <section class="panel history-panel" id="historySection" hidden>
+      <div class="panel-header">
+        <h2>Recent Clips</h2>
+        <button type="button" id="clearHistoryBtn" class="pill-btn">Clear History</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

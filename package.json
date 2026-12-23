@@ -1,0 +1,15 @@
+{
+  "name": "snapspeak-ai",
+  "version": "1.0.0",
+  "description": "SnapSpeak AI — Neural Text-to-Speech, Picture-to-Text OCR, Voice-to-Text, and Multilingual Translation Studio",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "msedge-tts": "^2.1.1",
+    "tesseract.js": "^7.0.0"
+  }
+}
